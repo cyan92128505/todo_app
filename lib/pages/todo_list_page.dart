@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:todo_app/pages/todo_term.dart';
+import 'package:todo_app/pages/todo_item.dart';
 import 'package:todo_app/providers/todo_list_provider.dart';
 import 'package:todo_app/widgets/todo_add_sheet.dart';
 
@@ -20,7 +20,7 @@ class TodoListPage extends ConsumerWidget {
               child: ListView.builder(
                 itemCount: todoList.length,
                 itemBuilder: (buildContext, index) =>
-                    TodoTerm(todo: todoList[index]),
+                    TodoItem(todo: todoList[index]),
               ),
             ),
           ],

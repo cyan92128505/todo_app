@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:todo_app/models/todo.dart';
 import 'package:todo_app/providers/todo_list_provider.dart';
 
-class TodoTerm extends ConsumerWidget {
+class TodoItem extends ConsumerWidget {
   final Todo todo;
 
-  const TodoTerm({super.key, required this.todo});
+  const TodoItem({super.key, required this.todo});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,7 +29,7 @@ class TodoTerm extends ConsumerWidget {
             notifier.toggleTodo(id: todo.id);
           },
           icon: Icon(
-            todo.isComplated
+            todo.isCompleted
                 ? Icons.radio_button_checked
                 : Icons.radio_button_off,
             color: Theme.of(context).primaryColor,
@@ -37,7 +37,7 @@ class TodoTerm extends ConsumerWidget {
         ),
         title: Text(todo.content),
         trailing: Text(
-          '!' * todo.impotance.priority,
+          '!' * todo.importance.priority,
           style: TextStyle(color: Colors.red),
         ),
       ),

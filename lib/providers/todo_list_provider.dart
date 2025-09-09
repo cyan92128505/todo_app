@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:todo_app/models/todo.dart';
-import 'package:todo_app/models/todo_impotance.dart';
+import 'package:todo_app/models/todo_importance.dart';
 
 class TodoListNotifier extends Notifier<List<Todo>> {
   @override
@@ -8,14 +8,14 @@ class TodoListNotifier extends Notifier<List<Todo>> {
     return [];
   }
 
-  void addTodo({required String content, required TodoImpotance impotance}) {
+  void addTodo({required String content, required TodoImportance importance}) {
     final createdAt = DateTime.now();
     final id = createdAt.toIso8601String();
     final todo = Todo.create(
       id: id,
       createdAt: createdAt,
       content: content,
-      impotance: impotance,
+      importance: importance,
     );
 
     state = [...state, todo];
@@ -25,7 +25,7 @@ class TodoListNotifier extends Notifier<List<Todo>> {
     state = [
       for (final todo in state)
         if (todo.id == id)
-          todo.copyWith(isComplated: !todo.isComplated)
+          todo.copyWith(isCompleted: !todo.isCompleted)
         else
           todo,
     ];
